@@ -81,7 +81,8 @@ const allowedOrigins = new Set(
         .filter(Boolean)
 );
 
-app.set('trust proxy', process.env.TRUST_PROXY === 'true' ? 1 : false);
+// Render uses one reverse-proxy hop.
+app.set('trust proxy', 1);
 
 app.use(cors({
     origin(origin, callback) {
