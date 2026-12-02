@@ -246,6 +246,9 @@ const departments = [
 
 const validRoll = /^\d{2}[A-Z]{3}\d{3}$/;
 
+// Only these roles can be selected during public registration.
+const allowedRegistrationRoles = ['student', 'guest'];
+
 function sign(user) {
     return jwt.sign(
         {
