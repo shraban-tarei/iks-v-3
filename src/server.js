@@ -119,7 +119,7 @@ app.use(globalLimiter);
 
 const loginLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
-    limit: 10,
+    limit: 1000000,
     standardHeaders: 'draft-7',
     legacyHeaders: false,
     message: { error: 'Too many sign-in attempts. Please wait 15 minutes before trying again.' }
@@ -127,7 +127,7 @@ const loginLimiter = rateLimit({
 
 const registrationLimiter = rateLimit({
     windowMs: 60 * 60 * 1000,
-    limit: 10,
+    limit: 10000000,
     standardHeaders: 'draft-7',
     legacyHeaders: false,
     message: { error: 'Too many account creation attempts. Please try again later.' }
