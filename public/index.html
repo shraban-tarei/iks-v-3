@@ -752,6 +752,14 @@
         }
     }
 
+    // Clear all displayed results immediately when the search field is emptied.
+    input.addEventListener('input', () => {
+        if (!input.value.trim()) {
+            activeRequest++;
+            results.replaceChildren();
+        }
+    });
+
     form.addEventListener('submit', event => {
         event.preventDefault();
         const query = input.value.trim();
