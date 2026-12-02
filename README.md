@@ -1,0 +1,88 @@
+# Ravenshaw University – Indian Knowledge System (RUIKS)
+
+A responsive, database-backed university knowledge and community portal. The project is an independent student-built platform and is not an official Ravenshaw University service unless formally approved by the institution.
+
+## Product areas
+
+- **Public IKS homepage:** university heritage, IKS editorial content, homepage search, campus imagery and cultural learning resources.
+- **Student portal:** account profile, posts, search, examinations, results, direct messages and feedback.
+- **Faculty workspace:** publish learning media, create examinations and communicate with students.
+- **Administration:** manage portal accounts and roles, publish notices/media, moderate posts, manage feedback and curate video playlists.
+- **HabitUp:** a separate community learning and wellbeing workspace with categories, activities, search and profile views.
+- **Media library:** public video playlists and media browsing.
+
+## Technology
+
+- Node.js 20+
+- Express 4
+- MySQL-compatible database / TiDB Cloud
+- `mysql2` promise pool
+- JWT authentication and bcrypt password hashing
+- Cloudinary media storage
+- Plain HTML, CSS and JavaScript frontend
+
+## Local setup
+
+1. Install Node.js 20 or later.
+2. Create a TiDB Cloud or compatible MySQL database.
+3. Run `database/schema.sql` in the database.
+4. Run `database/habitup.sql` in the same database.
+5. Copy `.env.example` to `.env` and enter your own database, JWT, Cloudinary and optional super-admin configuration.
+6. Install dependencies with `npm ci`.
+7. Run checks with `npm test`.
+8. Start the application with `npm start`.
+9. Open `http://localhost:3000`.
+
+The server applies selected additive schema migrations at startup. The base schema and HabitUp schema must still be installed before the first run.
+
+## Environment configuration
+
+| Variable | Purpose |
+|---|---|
+| `PORT` | HTTP port (defaults to 3000) |
+| `NODE_ENV` | Runtime environment |
+| `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` | MySQL/TiDB connection |
+| `JWT_SECRET` | Unique signing secret; at least 32 characters |
+| `ALLOWED_ORIGIN` | Optional comma-separated list of exact cross-origin frontend origins |
+| `TRUST_PROXY` | Set to `true` only when running behind a trusted reverse proxy |
+| `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | Media storage credentials |
+| `SUPER_ADMIN_PHONES` | Optional comma-separated bootstrap phone numbers |
+| `SUPER_ADMIN_HASH_1`, `SUPER_ADMIN_HASH_2` | Bcrypt hashes for the configured bootstrap accounts |
+
+Do not commit `.env` or put secrets in frontend files. Use the hosting provider's secret/environment-variable manager in production.
+
+## Account roles
+
+- Student and guest accounts can self-register.
+- Faculty, HOD and administrator permissions must be assigned through authorized administration workflows.
+- The backend enforces role checks; hiding a frontend control is not considered authorization.
+
+## Security and operational notes
+
+The current code includes request rate limits, stricter cross-origin policy, server-side role checks, password hashing, parameterized SQL, bounded request bodies, upload type/size limits, and generic client-facing server errors.
+
+Before a public production launch, complete these operational tasks:
+
+- Rotate any credentials that have ever been included in a shared or uploaded `.env` file.
+- Configure HTTPS and the exact production origin.
+- Use a managed database with backups, least-privilege credentials, connection monitoring and tested restore procedures.
+- Configure Cloudinary upload quotas and review media moderation/retention.
+- Add account recovery with verified phone/email ownership and an abuse-resistant OTP provider.
+- Add centralized logs, uptime monitoring, alerting and an incident response process.
+- Run dependency vulnerability checks and independent security testing.
+- Load-test the deployment and database with realistic concurrent users.
+- Review privacy notice, consent, data retention and institutional approval requirements.
+
+## Scaling considerations
+
+The Express service is stateless apart from the configured database and media service, so it can be deployed behind a load balancer when the hosting and database layers are sized accordingly. The in-memory rate limiter is per application instance; use a shared Redis-backed limiter before running multiple instances. The default database pool is intentionally conservative and must be tuned against the database connection budget and measured workload. A successful local syntax check does not establish capacity for a target number of concurrent users.
+
+## Verification
+
+`npm test` performs local structural checks and JavaScript syntax validation. It does not connect to a live TiDB database, Cloudinary account, SMS provider or production hosting environment. Those integrations must be verified using real deployment credentials.
+
+## Notes
+
+- The application uses campus and faculty assets supplied with this project.
+- Messaging and upload behavior depend on database and Cloudinary configuration.
+- Do not describe this independent portal as an official university platform without authorization.
